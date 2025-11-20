@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaSaver - Premium Instagram Downloader</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-brands fa-instagram gradient-text"></i>
+                <h1 class="gradient-text">InstaSaver</h1>
+            </div>
+            <p class="subtitle">Download Photos & Videos in High Quality</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-wrapper">
+                <i class="fa-solid fa-link input-icon"></i>
+                <input type="text" id="urlInput" placeholder="Paste Instagram link here..." autocomplete="off">
+                <button id="pasteBtn" class="icon-btn" title="Paste"><i class="fa-regular fa-paste"></i></button>
+            </div>
+            <button id="downloadBtn" class="primary-btn">
+                <span class="btn-text">Download</span>
+                <div class="loader hidden"></div>
+            </button>
+        </section>
+
+        <section id="resultSection" class="result-section hidden">
+            <div class="card">
+                <div class="card-header">
+                    <div class="user-info">
+                        <img src="https://ui-avatars.com/api/?name=Instagram+User&background=random" alt="User Avatar"
+                            class="avatar">
+                        <div class="user-details">
+                            <span class="username">@instagram_user</span>
+                            <span class="post-date">Just now</span>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="icon-btn-sm"><i class="fa-solid fa-ellipsis"></i></button>
+                    </div>
+                </div>
+                <div class="media-preview">
+                    <img id="previewImage" src="" alt="Downloaded Media">
+                    <div class="play-icon-overlay hidden">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button id="saveBtn" class="secondary-btn">
+                        <i class="fa-solid fa-download"></i> Save to Device
+                    </button>
+                    <button id="shareBtn" class="secondary-btn">
+                        <i class="fa-solid fa-share-nodes"></i> Share
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 InstaSaver. Designed for Creators.</p>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

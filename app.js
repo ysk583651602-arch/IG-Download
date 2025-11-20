@@ -30,9 +30,29 @@ document.addEventListener('DOMContentLoaded', () => {
     // Download Button
     downloadBtn.addEventListener('click', handleDownload);
 
-    // Save Button (Mock)
-    saveBtn.addEventListener('click', () => {
-        showToast('Saved to Gallery (Mock)');
+    // Save Button (Real Download)
+    saveBtn.addEventListener('click', async () => {
+        const imageUrl = previewImage.src;
+        if (!imageUrl) return;
+
+        try {
+            // Fetch the image as a blob
+            const response = await fetch(imageUrl);
+            const blob = await response.blob();
+
+            // Create a temporary link to trigger download
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'instasaver_image.jpg'; // Default filename
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('Saved to Downloads!');
+        } catch (error) {
+            console.error(error);
+            showToast('Failed to save image', true);
+        }
     });
 
     // Share Button (Mock)
